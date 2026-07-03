@@ -4,6 +4,7 @@
  */
 
 export const controllers = {
+  Admin: () => import('#controllers/admin_controller'),
   Auth: () => import('#controllers/auth_controller'),
   Profile: () => import('#controllers/profile_controller'),
 }

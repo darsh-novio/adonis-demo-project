@@ -6,9 +6,11 @@ export default class UserTransformer extends BaseTransformer<User> {
     return {
       id: this.resource.id,
       email: this.resource.email,
+      role: this.resource.role,
       createdAt: this.resource.createdAt,
       updatedAt: this.resource.updatedAt,
       initials: this.resource.initials,
+
       profile: this.resource.profile
         ? {
             id: this.resource.profile.id,

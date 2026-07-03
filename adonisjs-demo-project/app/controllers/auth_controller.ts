@@ -5,9 +5,9 @@ import UserTransformer from '#transformers/user_transformer'
 
 export default class AuthController {
   async register({ request, serialize }: HttpContext) {
-    const { email, password } = await request.validateUsing(signupValidator)
+    const { email, password, role } = await request.validateUsing(signupValidator)
 
-    const user = await User.create({ email, password })
+    const user = await User.create({ email, password, role })
 
     return serialize({
       user: UserTransformer.transform(user),

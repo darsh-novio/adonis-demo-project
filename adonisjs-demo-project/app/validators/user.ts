@@ -3,11 +3,7 @@ import vine, { SimpleMessagesProvider } from '@vinejs/vine'
 /**
  * Shared rules for email and password.
  */
-const email = () =>
-  vine
-    .string()
-    .email()
-    .maxLength(254)
+const email = () => vine.string().email().maxLength(254)
 
 const password = () =>
   vine
@@ -23,15 +19,21 @@ export const signupValidator = vine.create({
   email: email().unique({ table: 'users', column: 'email' }),
   password: password(),
   confirm_password: password().sameAs('password'),
+  role: vine.enum(['user', 'admin_1', 'admin_2'] as const),
 })
 
 signupValidator.messagesProvider = new SimpleMessagesProvider({
   'email.email': 'Email address must be a valid mail address.',
   'email.unique': 'Email address already exists.',
-  'password.minLength': 'Password should be at least 8 characters and max 16 characters with alphabets and numbers only.',
-  'password.maxLength': 'Password should be at least 8 characters and max 16 characters with alphabets and numbers only.',
-  'password.regex': 'Password should be at least 8 characters and max 16 characters with alphabets and numbers only.',
+  'password.minLength':
+    'Password should be at least 8 characters and max 16 characters with alphabets and numbers only.',
+  'password.maxLength':
+    'Password should be at least 8 characters and max 16 characters with alphabets and numbers only.',
+  'password.regex':
+    'Password should be at least 8 characters and max 16 characters with alphabets and numbers only.',
   'confirm_password.sameAs': 'Password confirmation does not match the password.',
+  'role.required': 'Role is required.',
+  'role.enum': 'Role must be user, admin_1, or admin_2.',
 })
 
 /**
@@ -48,7 +50,11 @@ export const loginValidator = vine.create({
  */
 export const profileValidator = vine.create({
   fullName: vine.string().minLength(3).maxLength(30),
-  mobile: vine.string().regex(/^[0-9]+$/).minLength(10).maxLength(10),
+  mobile: vine
+    .string()
+    .regex(/^[0-9]+$/)
+    .minLength(10)
+    .maxLength(10),
   gender: vine.enum(['MALE', 'FEMALE'] as const),
   dateOfBirth: vine.date(),
 })
@@ -71,7 +77,11 @@ profileValidator.messagesProvider = new SimpleMessagesProvider({
  * Validator to use when deleting a profile
  */
 export const deleteProfileValidator = vine.create({
-  mobile: vine.string().regex(/^[0-9]+$/).minLength(10).maxLength(10),
+  mobile: vine
+    .string()
+    .regex(/^[0-9]+$/)
+    .minLength(10)
+    .maxLength(10),
 })
 
 deleteProfileValidator.messagesProvider = new SimpleMessagesProvider({

@@ -5,13 +5,7 @@ export default class extends BaseSchema {
 
   async up() {
     this.schema.createTable(this.tableName, (table) => {
-      table
-        .integer('id')
-        .unsigned()
-        .primary()
-        .references('id')
-        .inTable('users')
-        .onDelete('CASCADE')
+      table.integer('id').unsigned().primary().references('id').inTable('users').onDelete('CASCADE')
 
       table.string('full_name').nullable()
       table.string('mobile').nullable()

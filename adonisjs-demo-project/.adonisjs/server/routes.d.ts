@@ -11,12 +11,18 @@ export type ScannedRoutes = {
     'profile.store': { paramsTuple?: []; params?: {} }
     'profile.update': { paramsTuple?: []; params?: {} }
     'profile.destroy': { paramsTuple?: []; params?: {} }
+    'admin.fetch_users': { paramsTuple?: []; params?: {} }
+    'admin.data_user': { paramsTuple?: []; params?: {} }
   }
   GET: {
     'profile.show': { paramsTuple?: []; params?: {} }
+    'admin.fetch_users': { paramsTuple?: []; params?: {} }
+    'admin.data_user': { paramsTuple?: []; params?: {} }
   }
   HEAD: {
     'profile.show': { paramsTuple?: []; params?: {} }
+    'admin.fetch_users': { paramsTuple?: []; params?: {} }
+    'admin.data_user': { paramsTuple?: []; params?: {} }
   }
   POST: {
     'auth.login': { paramsTuple?: []; params?: {} }
