@@ -48,6 +48,18 @@ const routes = {
     tokens: [{"old":"/user/profile","type":0,"val":"user","end":""},{"old":"/user/profile","type":0,"val":"profile","end":""}],
     types: placeholder as Registry['profile.destroy']['types'],
   },
+  'admin.fetch_users': {
+    methods: ["GET","HEAD"],
+    pattern: '/admin/fetch-users',
+    tokens: [{"old":"/admin/fetch-users","type":0,"val":"admin","end":""},{"old":"/admin/fetch-users","type":0,"val":"fetch-users","end":""}],
+    types: placeholder as Registry['admin.fetch_users']['types'],
+  },
+  'admin.data_user': {
+    methods: ["GET","HEAD"],
+    pattern: '/admin/data-user',
+    tokens: [{"old":"/admin/data-user","type":0,"val":"admin","end":""},{"old":"/admin/data-user","type":0,"val":"data-user","end":""}],
+    types: placeholder as Registry['admin.data_user']['types'],
+  },
 } as const satisfies Record<string, AdonisEndpoint>
 
 export { routes }

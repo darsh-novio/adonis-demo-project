@@ -13,4 +13,8 @@ export interface ApiDefinition {
     update: typeof routes['profile.update']
     destroy: typeof routes['profile.destroy']
   }
+  admin: {
+    fetchUsers: typeof routes['admin.fetch_users']
+    dataUser: typeof routes['admin.data_user']
+  }
 }
